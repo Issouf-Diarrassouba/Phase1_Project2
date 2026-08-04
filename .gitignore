@@ -7,3 +7,8 @@ storage/dlq/
 storage/checkpoint/
 storage/checkpoints/
 storage/summary/.env
+.env
+storage/raw_archive/
+storage/summary/
+__pycache__/
+*.pyc

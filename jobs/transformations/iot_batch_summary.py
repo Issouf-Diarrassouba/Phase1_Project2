@@ -11,8 +11,9 @@ spark = (
 
 # Reading the raw parquet files
 
-raw_df = spark.read.parquet("/storage/raw/events")  # Confirm path with Brian
-
+# raw_df = spark.read.parquet("/storage/raw/events")  # Confirm path with Brian
+#clear/rename _spark_metadata (or delete and recreate the raw storage path) every time before triggering the DAG, since the batch reader will keep hitting the same "unable to infer schema" wall as long as that metadata log resolves to zero readable files.
+raw_df = spark.read.parquet("/storage/raw/events/*.parquet") # bypassing streaming metadata log 
 # Inspecting the data
 
 raw_df.printSchema()
