@@ -20,6 +20,7 @@ with DAG(
     start_date=datetime(2026, 7, 1),
     catchup=False,
     tags=["streamflow", "batch"],
+    max_active_runs=1,
 ) as dag:
 
     run_batch_summary = DockerOperator(
