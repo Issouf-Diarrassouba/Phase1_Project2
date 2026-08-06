@@ -8,7 +8,6 @@ Picture a smart home wired with sensors — temperature, humidity, motion, smoke
 
 That's the problem StreamFlow was built to solve. In our original pitch, we framed it around a simple, uncomfortable scenario: a smoke detector's battery quietly dies in the middle of the night, and because there's no system watching for that kind of event, nobody finds out until it's too late. A smart home full of sensors is only as useful as the pipeline behind it that actually catches, stores, and surfaces what those sensors are saying. Without that pipeline, "smart" devices are really just data collecting dust.
 
-*(Note: adjust this section to match the exact framing/story from our pitch deck if the wording differs — this is the general shape of it from memory.)*
 
 StreamFlow is our answer to that problem: an end-to-end data platform that takes raw sensor events, in real time, and turns them into something a person — technical or not — can actually look at and act on. That's true whether you're a data engineer reading the raw event stream, or someone glancing at a dashboard trying to answer a simple question like "is anything wrong in my house right now?"
 
