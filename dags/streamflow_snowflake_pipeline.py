@@ -1,7 +1,6 @@
 from airflow import DAG
-from airflow.providers.standard.operators.python import PythonOperator
+from airflow.operators.python import PythonOperator
 from datetime import datetime
-import snowflake.connector
 import os
 
 SNOWFLAKE_CONFIG = {
@@ -16,6 +15,7 @@ SNOWFLAKE_CONFIG = {
 SQL_DIR = "/opt/airflow/Phase2/sql"
 
 def run_sql_file(filename):
+    import snowflake.connector
     filepath = os.path.join(SQL_DIR, filename)
     with open(filepath, "r") as f:
         sql_script = f.read()
@@ -40,6 +40,7 @@ def run_silver():
     run_sql_file("silver.sql")
 
 def run_quality_checks():
+    import snowflake.connector
     conn = snowflake.connector.connect(**SNOWFLAKE_CONFIG)
     cursor = conn.cursor()
     cursor.execute("""
